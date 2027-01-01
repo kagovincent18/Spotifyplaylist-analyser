@@ -82,9 +82,10 @@ spotify-playlist-analyzer/
 │   ├── song_duration_distribution.png
 │   └── top_10_artists.png
 │
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── env/
+|  ├── requirements.txt
+|  ├── .gitignore
+|  ├── README.md
 ```
 
 *Note: The project structure will evolve as more features are developed. Some planned files may not yet exist.*
