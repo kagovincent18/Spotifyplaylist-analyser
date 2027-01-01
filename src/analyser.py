@@ -1,38 +1,32 @@
-
 import pandas as pd
 
-# Load our music dataset
-df = pd.read_csv("data/raw/music_data.csv")
+#load the cleaned music dataset
+df = pd.read_csv("data/processed/clean_music_data.csv")
 
-# Display the first five records
-print("\n--- DATASET PREVIEW ---")
+print("\n--- CLEANED DATASET ---")
 print(df.head())
 
-# Display dataset dimensions
-print("\n--- DATASET SHAPE ---")
+print("\n--- CLEANED DATASET SHAPE ---")
 print(df.shape)
 
-# Display information about columns
-print("\n--- DATASET INFORMATION ---")
-df.info()
+# Basic statistical analysis
+print("\n--- SONG DURATION STATISTICS ---")
 
-# Count missing values
-print("\n--- MISSING VALUES ---")
-print(df.isnull().sum())
+print("Average duration:")
+print(df["duration_minutes"].mean())
 
-# Display statistical information
-print("\n--- STATISTICAL SUMMARY ---")
-print(df.describe())
+print("\nShortest song:")
+print(df["duration_minutes"].min())
 
-# Check for duplicate track IDs
-print("\n--- DUPLICATE TRACKS ---")
-print(df.duplicated(subset=["track_id"]).sum())
+print("\nLongest song:")
+print(df["duration_minutes"].max())
 
-# Check for invalid durations
-print("\n--- INVALID DURATIONS ---")
-print((df["duration_ms"] <= 0).sum())
+print("\nOverall statistical summary:")
+print(df["duration_minutes"].describe())
 
-# Check for empty song and artist names
-print("\n--- EMPTY TEXT VALUES ---")
-print((df["track_name"].str.strip() == "").sum())
-print((df["artist_name"].str.strip() == "").sum())
+print("\n--- song per artist statistics ---")
+artist_counts = df["artist_name"].value_counts()
+print(artist_counts)
+
+print("\n--- 5 LONGEST SONGS ---")
+print(df.sort_values(by="duration_minutes", ascending=False).head(5))
